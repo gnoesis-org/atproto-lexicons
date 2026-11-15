@@ -1,0 +1,14 @@
+
+{
+  "$type": "org.nous.knowledge.concept",
+  "name": "HTML Fundamentals",
+  "description": "Hypertext Markup Language and fundamental building block of the web.",
+  "content": "HTML (HyperText Markup Language) is the fundamental building block of the web. It provides the essential skeletal structure and foundation for every website you visit, defining where text, images, buttons, and layouts live before design elements are applied",
+  "contentFormat": "markdown",
+  "tags": [
+    "web-development",
+    "programming"
+  ],
+  "language": "en",
+  "createdAt": "2026-11-15T19:00:00.000Z"
+}

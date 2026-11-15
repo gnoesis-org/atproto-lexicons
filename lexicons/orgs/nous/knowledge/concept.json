@@ -1,0 +1,77 @@
+{
+    "lexicon": 1,
+    "id": "org.nous.knowledge.concept",
+    "description": "A record representing theoretical knowledge or information.",
+    "defs": {
+        "main": {
+            "type": "record",
+            "description": "A theoretical knowledge entity.",
+            "key": "tid",
+            "record": {
+                "type": "object",
+                "required": [
+                    "title",
+                    "author",
+                    "description",
+                    "content",
+                    "language",
+                    "createdAt"
+                ],
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "author": {
+                        "type": "string",
+                        "maxLength": 50
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 2000
+                    },
+                    "content": {
+                        "type": "string",
+                        "maxLength": 7000
+                    },
+                    "contentFormat": {
+                        "type": "string",
+                        "knownValues": [
+                            "markdown"
+                        ]
+                    },
+                    "estimatedDuration": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "Estimated time to complete the guide, in minutes."
+                    },
+                    "subjects": {
+                        "type": "array",
+                        "maxLength": 50,
+                        "items": {
+                            "type": "ref",
+                            "ref": "com.atproto.repo.strongRef"
+                        }
+                    },
+                    "resources": {
+                        "type": "array",
+                        "description": "Resources referenced or used by this guide.",
+                        "items": {
+                            "type": "ref",
+                            "ref": "com.atproto.repo.strongRef"
+                        },
+                        "maxLength": 350
+                    },
+                    "language": {
+                        "type": "string",
+                        "format": "language"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "datetime"
+                    }
+                }
+            }
+        }
+    }
+}
