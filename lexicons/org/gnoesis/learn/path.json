@@ -1,0 +1,43 @@
+{
+  "lexicon": 1,
+  "id": "org.gnoesis.learn.path",
+  "description": "A stable identity representing an ordered learning path composed of guides.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "currentRevision",
+          "createdAt",
+          "updatedAt",
+          "status"
+        ],
+        "properties": {
+          "currentRevision": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "Strong reference to the currently selected revision of this path."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "status": {
+            "type": "string",
+            "knownValues": [
+              "draft",
+              "published",
+              "archived"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

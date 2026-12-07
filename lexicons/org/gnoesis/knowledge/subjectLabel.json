@@ -1,0 +1,52 @@
+{
+  "lexicon": 1,
+  "id": "org.gnoesis.knowledge.subjectLabel",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A language-specific name, description and set of aliases for a Gnoesis subject.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "subject",
+          "language",
+          "name",
+          "updatedAt"
+        ],
+        "properties": {
+          "subject": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT URI of the subject this language label belongs to."
+          },
+          "language": {
+            "type": "string",
+            "format": "language",
+            "description": "BCP 47 language tag for this label."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "maxLength": 100
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

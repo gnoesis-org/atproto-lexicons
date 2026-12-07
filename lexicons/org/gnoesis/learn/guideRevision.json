@@ -1,0 +1,111 @@
+{
+  "lexicon": 1,
+  "id": "org.gnoesis.learn.guideRevision",
+  "description": "An immutable content revision of a language-specific guide. Translation and adaptation revisions may identify the exact source revision they derive from.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "guide",
+          "revisionNumber",
+          "title",
+          "body",
+          "createdAt"
+        ],
+        "properties": {
+          "guide": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT URI of the guide identity this revision belongs to."
+          },
+          "revisionNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Sequential revision number within this guide."
+          },
+          "previousRevision": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "Exact preceding revision of this same guide, if any."
+          },
+          "sourceRevision": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "Exact revision of the source guide this revision was translated or adapted from, if applicable."
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "body": {
+            "type": "string",
+            "description": "Guide content, commonly Markdown or another agreed content representation."
+          },
+          "learningObjectives": {
+            "type": "array",
+            "maxLength": 50,
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "prerequisites": {
+            "type": "array",
+            "maxLength": 100,
+            "items": {
+              "type": "string",
+              "format": "at-uri",
+              "description": "AT URI of a prerequisite concept."
+            }
+          },
+          "subjects": {
+            "type": "array",
+            "maxLength": 100,
+            "items": {
+              "type": "string",
+              "format": "at-uri",
+              "description": "AT URI of a subject."
+            }
+          },
+          "estimatedMinutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "difficulty": {
+            "type": "string",
+            "knownValues": [
+              "beginner",
+              "intermediate",
+              "advanced",
+              "all-levels"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "maxLength": 50,
+            "items": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "changeNote": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "lexicon": 1,
+  "id": "org.gnoesis.knowledge.concept",
+  "description": "A language-specific representation of a concept, belonging to a shared concept family.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "family",
+          "language",
+          "variantType",
+          "createdAt",
+          "updatedAt",
+          "status"
+        ],
+        "properties": {
+          "family": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT URI of the conceptFamily record this concept belongs to."
+          },
+          "language": {
+            "type": "string",
+            "format": "language",
+            "description": "BCP 47 language tag identifying the language of this concept representation."
+          },
+          "variantType": {
+            "type": "string",
+            "knownValues": [
+              "canonical",
+              "translation",
+              "adaptation",
+              "other"
+            ],
+            "description": "Editorial relationship of this representation to its family. Canonical status is independent of language."
+          },
+          "variantLabel": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Optional human-readable distinction, such as a regional term, specialist usage or alternative interpretation."
+          },
+          "basedOn": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "Optional AT URI of the concept identity this representation derives from."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "status": {
+            "type": "string",
+            "knownValues": [
+              "draft",
+              "published",
+              "archived"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

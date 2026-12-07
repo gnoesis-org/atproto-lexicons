@@ -1,0 +1,72 @@
+{
+  "lexicon": 1,
+  "id": "org.gnoesis.learn.guide",
+  "description": "A language-specific guide identity belonging to a shared guide family.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "family",
+          "language",
+          "variantType",
+          "createdAt",
+          "updatedAt",
+          "status"
+        ],
+        "properties": {
+          "family": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT URI of the guideFamily record this guide belongs to."
+          },
+          "language": {
+            "type": "string",
+            "format": "language",
+            "description": "BCP 47 language tag identifying the language of this guide."
+          },
+          "variantType": {
+            "type": "string",
+            "knownValues": [
+              "canonical",
+              "translation",
+              "adaptation",
+              "audience",
+              "format",
+              "other"
+            ],
+            "description": "Editorial relationship of this guide to its family. Canonical status is independent of language."
+          },
+          "variantLabel": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Optional human-readable distinction, such as Beginner Edition or European Spanish."
+          },
+          "basedOn": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "Optional AT URI of the guide identity this guide derives from."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "status": {
+            "type": "string",
+            "knownValues": [
+              "draft",
+              "published",
+              "archived"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

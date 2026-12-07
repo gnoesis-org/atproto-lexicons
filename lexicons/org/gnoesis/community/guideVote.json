@@ -1,0 +1,47 @@
+{
+  "lexicon": 1,
+  "id": "org.gnoesis.community.guideVote",
+  "description": "A user's vote on a guide, optionally scoped to a particular revision.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "guide",
+          "direction",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "guide": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT URI of the guide identity being rated."
+          },
+          "revision": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "Optional exact revision being rated."
+          },
+          "direction": {
+            "type": "string",
+            "knownValues": [
+              "up",
+              "down"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

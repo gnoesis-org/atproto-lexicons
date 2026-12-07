@@ -1,0 +1,87 @@
+{
+  "lexicon": 1,
+  "id": "org.gnoesis.learn.pathRevision",
+  "description": "An immutable revision of a learning path containing an ordered sequence of guide identities.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "path",
+          "revisionNumber",
+          "title",
+          "steps",
+          "createdAt"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT URI of the path identity this revision belongs to."
+          },
+          "revisionNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Sequential revision number within this path."
+          },
+          "previousRevision": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "Exact preceding revision of this same path, if any."
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Title of this path revision."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 5000,
+            "description": "Description of the learning path and what learners can expect."
+          },
+          "steps": {
+            "type": "array",
+            "maxLength": 500,
+            "items": {
+              "type": "string",
+              "format": "at-uri",
+              "description": "AT URI of a guide identity. Array order determines the learning sequence."
+            },
+            "description": "Ordered sequence of guide identities included in this path revision."
+          },
+          "subjects": {
+            "type": "array",
+            "maxLength": 100,
+            "items": {
+              "type": "string",
+              "format": "at-uri",
+              "description": "AT URI of a subject associated with this path."
+            }
+          },
+          "language": {
+            "type": "string",
+            "format": "language",
+            "description": "Optional BCP 47 language tag for the path title and description."
+          },
+          "estimatedMinutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "description": "Estimated total time required to complete this path."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "changeNote": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "Explanation of the changes made in this revision."
+          }
+        }
+      }
+    }
+  }
+}

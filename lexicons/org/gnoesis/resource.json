@@ -1,0 +1,97 @@
+{
+    "lexicon": 1,
+    "id": "org.gnoesis.resource",
+    "defs": {
+        "main": {
+            "type": "record",
+            "key": "tid",
+            "record": {
+                "type": "object",
+                "required": [
+                    "title",
+                    "url",
+                    "resourceType",
+                    "createdAt"
+                ],
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 3000
+                    },
+                    "url": {
+                        "type": "string",
+                        "format": "uri"
+                    },
+                    "resourceType": {
+                        "type": "string",
+                        "knownValues": [
+                            "article",
+                            "book",
+                            "paper",
+                            "video",
+                            "audio",
+                            "podcast",
+                            "website",
+                            "image",
+                            "dataset",
+                            "code",
+                            "course",
+                            "document",
+                            "tool",
+                            "simulation",
+                            "other"
+                        ]
+                    },
+                    "language": {
+                        "type": "string",
+                        "format": "language"
+                    },
+                    "authors": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "maxLength": 300
+                        },
+                        "maxLength": 50
+                    },
+                    "publisher": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "publishedAt": {
+                        "type": "string",
+                        "format": "datetime"
+                    },
+                    "license": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "thumbnail": {
+                        "type": "string",
+                        "format": "uri"
+                    },
+                    "durationSeconds": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "externalIdentifiers": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "maxLength": 500
+                        },
+                        "maxLength": 50
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "datetime"
+                    }
+                }
+            }
+        }
+    }
+}

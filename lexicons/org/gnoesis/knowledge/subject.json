@@ -1,0 +1,41 @@
+{
+  "lexicon": 1,
+  "id": "org.gnoesis.knowledge.subject",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A language-independent subject identity used to categorise and organise guides and concepts within the Gnoesis knowledge taxonomy.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "createdAt",
+          "updatedAt",
+          "status"
+        ],
+        "properties": {
+          "parent": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT URI of the parent subject. Omit for top-level subjects."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "status": {
+            "type": "string",
+            "knownValues": [
+              "active",
+              "deprecated"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

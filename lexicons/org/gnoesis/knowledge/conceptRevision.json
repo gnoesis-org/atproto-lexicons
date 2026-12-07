@@ -1,0 +1,123 @@
+{
+  "lexicon": 1,
+  "id": "org.gnoesis.knowledge.conceptRevision",
+  "description": "An immutable content revision of a language-specific concept representation. Translated and adapted revisions may identify the exact source revision they derive from.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "concept",
+          "revisionNumber",
+          "name",
+          "definition",
+          "createdAt"
+        ],
+        "properties": {
+          "concept": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT URI of the concept identity this revision belongs to."
+          },
+          "revisionNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Sequential revision number within this concept."
+          },
+          "previousRevision": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "Exact preceding revision of this same concept, if any."
+          },
+          "sourceRevision": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "Exact revision of the source concept representation this revision was translated or adapted from, if applicable."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Primary name or term for the concept in this language."
+          },
+          "shortDefinition": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Concise definition of the concept."
+          },
+          "definition": {
+            "type": "string",
+            "maxLength": 10000,
+            "description": "Full definition of the concept."
+          },
+          "explanation": {
+            "type": "string",
+            "maxLength": 30000,
+            "description": "Extended explanation providing context, clarification and deeper understanding."
+          },
+          "examples": {
+            "type": "array",
+            "maxLength": 50,
+            "items": {
+              "type": "string",
+              "maxLength": 5000
+            }
+          },
+          "subjects": {
+            "type": "array",
+            "maxLength": 100,
+            "items": {
+              "type": "string",
+              "format": "at-uri",
+              "description": "AT URI of a subject associated with this concept."
+            }
+          },
+          "relatedConcepts": {
+            "type": "array",
+            "maxLength": 100,
+            "items": {
+              "type": "string",
+              "format": "at-uri",
+              "description": "AT URI of a related concept identity."
+            }
+          },
+          "broaderConcepts": {
+            "type": "array",
+            "maxLength": 100,
+            "items": {
+              "type": "string",
+              "format": "at-uri",
+              "description": "AT URI of a broader concept identity."
+            }
+          },
+          "narrowerConcepts": {
+            "type": "array",
+            "maxLength": 100,
+            "items": {
+              "type": "string",
+              "format": "at-uri",
+              "description": "AT URI of a narrower concept identity."
+            }
+          },
+          "tags": {
+            "type": "array",
+            "maxLength": 50,
+            "items": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "changeNote": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        }
+      }
+    }
+  }
+}
